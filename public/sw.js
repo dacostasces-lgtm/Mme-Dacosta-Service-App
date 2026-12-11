@@ -84,3 +84,50 @@ self.addEventListener("fetch", (event) => {
     );
   }
 });
+
+// --- Notifications poussées -------------------------------------------------
+//
+// Le serveur envoie { title, body, url }. Le lien est un chemin de ce site —
+// la base refuse tout le reste — et il est reconstruit ici sur l'origine du
+// worker : même si un contenu inattendu arrivait, une notification ne pourrait
+// pas ouvrir une autre adresse.
+
+self.addEventListener("push", (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch {
+    data = { body: event.data ? event.data.text() : "" };
+  }
+
+  const title = data.title || "Madame Dacosta Services";
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body: data.body || "",
+      icon: "/icon-192x192.png",
+      badge: "/icon-192x192.png",
+      data: { url: typeof data.url === "string" ? data.url : "/" },
+    })
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+
+  const raw = (event.notification.data && event.notification.data.url) || "/";
+  const target = new URL(raw, self.location.origin);
+  if (target.origin !== self.location.origin) return;
+
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((windows) => {
+      // Un onglet du site déjà ouvert est réutilisé plutôt que d'en empiler un
+      // nouveau à chaque notification.
+      for (const client of windows) {
+        if (new URL(client.url).origin === self.location.origin && "focus" in client) {
+          return client.navigate(target.href).then((c) => (c || client).focus());
+        }
+      }
+      return self.clients.openWindow(target.href);
+    })
+  );
+});

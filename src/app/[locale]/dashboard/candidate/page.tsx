@@ -1,3 +1,4 @@
+import { ActiverNotifications } from "@/components/features/communication/ActiverNotifications";
 import { MessageSquare, Send, Star, ShieldCheck, Clock, Briefcase, UserPen, Ban } from "lucide-react";
 import { MyApplications, type MyApplicationRow } from "@/components/features/jobs/MyApplications";
 import { Link } from "@/i18n/routing";
@@ -117,6 +118,8 @@ export default async function CandidateDashboard() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <h1 className="text-3xl font-bold mb-1">Mon Espace Candidat</h1>
         <p className="text-muted-foreground mb-8">Bonjour {user.fullName}</p>
+
+        <ActiverNotifications />
 
         {/* Profile status replaces the old "profile views" tile: nothing in the
             schema records views, and inventing a number would be misleading. */}

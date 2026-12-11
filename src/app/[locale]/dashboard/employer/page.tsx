@@ -34,6 +34,7 @@ import {
 import { JobReminders, MyJobs, type MyJobRow } from "@/components/features/jobs/MyJobs";
 import { jobState } from "@/lib/jobs/expiry";
 import { COMPANY } from "@/lib/legal/company";
+import { ActiverNotifications } from "@/components/features/communication/ActiverNotifications";
 
 function StatCard({
   icon,
@@ -159,6 +160,8 @@ export default async function EmployerDashboard() {
             </Link>
           </div>
         </div>
+
+        <ActiverNotifications />
 
         {/* Écarté par la modération : le dire, avec le motif s'il y en a un.
             Le refus s'ouvre maintenant aux comptes employeurs comme aux

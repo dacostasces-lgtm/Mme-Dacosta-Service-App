@@ -5,6 +5,7 @@ import { Button, buttonVariants } from '@/components/ui/button';
 import { getCurrentUser, dashboardPathFor } from '@/lib/auth/dal';
 import { signOut } from '@/lib/auth/actions';
 import { ThemeToggle } from '@/components/shared/ThemeToggle';
+import { PastilleAssistanceAdmin } from '@/components/shared/PastilleAssistanceAdmin';
 
 /** Le nom de son espace, écrit sous son nom dans la barre du haut. */
 const ESPACE = {
@@ -34,13 +35,16 @@ export async function Navbar() {
           <div className="flex items-center gap-2 sm:gap-4">
             <ThemeToggle />
             {user.role === 'admin' && (
-              <Link
-                href="/admin"
-                className={buttonVariants({ variant: "ghost", className: "rounded-full gap-2 text-primary" })}
-              >
-                <ShieldCheck className="h-4 w-4" />
-                <span className="hidden sm:inline">Modération</span>
-              </Link>
+              <>
+                <Link
+                  href="/admin"
+                  className={buttonVariants({ variant: "ghost", className: "rounded-full gap-2 text-primary" })}
+                >
+                  <ShieldCheck className="h-4 w-4" />
+                  <span className="hidden sm:inline">Modération</span>
+                </Link>
+                <PastilleAssistanceAdmin />
+              </>
             )}
             {/* « Mon espace employeur » écrit sous le nom, et non deviné : on ne
                 savait pas que le nom menait à son espace, et l'on n'y revenait

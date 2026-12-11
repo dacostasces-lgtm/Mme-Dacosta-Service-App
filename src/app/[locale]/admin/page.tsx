@@ -1,4 +1,4 @@
-import { Clock, MapPin, Mail, Check, X, UserPlus, Phone, Database, Users, Home, IdCard, Ban, Wallet, Globe2 } from "lucide-react";
+import { Clock, MapPin, Mail, Check, X, UserPlus, Phone, Database, Users, Home, IdCard, Ban, Wallet, Globe2, Megaphone, MessageSquareText, LifeBuoy } from "lucide-react";
 import {
   documentsFromRow,
   missingCandidateFields,
@@ -695,6 +695,27 @@ export default async function AdminPage() {
             >
               <Wallet className="h-4 w-4" />
               Paiements reçus
+            </Link>
+            <Link
+              href="/admin/annonces"
+              className={buttonVariants({ variant: "outline", className: "h-11 rounded-full px-5 gap-2" })}
+            >
+              <Megaphone className="h-4 w-4" />
+              Annonces
+            </Link>
+            <Link
+              href="/admin/message"
+              className={buttonVariants({ variant: "outline", className: "h-11 rounded-full px-5 gap-2" })}
+            >
+              <MessageSquareText className="h-4 w-4" />
+              Message à une personne
+            </Link>
+            <Link
+              href="/admin/support"
+              className={buttonVariants({ variant: "outline", className: "h-11 rounded-full px-5 gap-2" })}
+            >
+              <LifeBuoy className="h-4 w-4" />
+              Assistance
             </Link>
             <Link
               href="/offres/creer?international=1"
