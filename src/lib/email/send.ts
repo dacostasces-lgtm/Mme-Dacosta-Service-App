@@ -177,3 +177,38 @@ export async function notifyProfileValidated(options: { profileId: string; siteU
     console.error("Notification « profil validé » non envoyée :", error);
   }
 }
+
+/**
+ * Un message de l'équipe à une personne, doublé par email. Renvoie `true`
+ * seulement si l'envoi est parti : c'est ce qui décide s'il faut encore
+ * dépenser un SMS.
+ */
+export async function notifyTeamMessage(options: {
+  profileId: string;
+  body: string;
+  url: string;
+}): Promise<boolean> {
+  try {
+    if (!isEmailConfigured()) return false;
+
+    const to = await recipient(options.profileId);
+    if (!to) return false;
+
+    const bonjour = to.name ? `Bonjour ${escape(to.name)},` : "Bonjour,";
+    await deliver(
+      to.email,
+      "Un message de l'équipe Madame Dacosta",
+      layout(
+        "Un message de l'équipe",
+        `<p style="margin:0 0 12px">${bonjour}</p>
+         <p style="margin:0">${escape(options.body)}</p>`,
+        { href: options.url, label: "Ouvrir le site" }
+      ),
+      `${options.body}\n\n${options.url}`
+    );
+    return true;
+  } catch (error) {
+    console.error("Email « message de l'équipe » non envoyé :", error);
+    return false;
+  }
+}

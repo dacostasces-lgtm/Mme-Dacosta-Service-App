@@ -207,3 +207,33 @@ export async function verifyPin(pinId: string, pin: string): Promise<VerifyResul
     return { ok: false, error: "Vérification impossible pour le moment." };
   }
 }
+
+/**
+ * Un SMS ordinaire, pour un message de l'équipe à une personne.
+ *
+ * Même compte et même clé que les codes, mais pas l'application 2FA : seule la
+ * clé est requise. Le plafond quotidien de SMS (`consumeSmsBudget`) est à la
+ * charge de l'appelant, comme pour les codes — c'est lui qui sait si l'envoi
+ * vaut la dépense.
+ */
+export async function sendText(phone: string, text: string): Promise<boolean> {
+  const apiKey = process.env.INFOBIP_API_KEY;
+  if (!apiKey) return false;
+
+  const to = toInfobipFormat(phone);
+  if (!to) return false;
+
+  try {
+    const { response, payload } = await call("/sms/2/text/advanced", apiKey, {
+      messages: [{ from: "MmeDacosta", destinations: [{ to }], text }],
+    });
+    if (!response.ok) {
+      console.error("Infobip — SMS refusé :", JSON.stringify(payload).slice(0, 300));
+      return false;
+    }
+    return true;
+  } catch (error) {
+    console.error("Infobip — SMS :", error);
+    return false;
+  }
+}

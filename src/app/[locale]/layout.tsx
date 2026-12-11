@@ -6,6 +6,8 @@ import { Navbar } from '@/components/shared/Navbar';
 import { BottomNav } from '@/components/shared/BottomNav';
 import { ServiceWorker } from '@/components/shared/ServiceWorker';
 import { Footer } from '@/components/shared/Footer';
+import { BandeauMessages } from '@/components/shared/BandeauMessages';
+import { BulleAssistance } from '@/components/shared/BulleAssistance';
 
 /**
  * Chrome du site : navigation, pied de page, traductions.
@@ -38,9 +40,13 @@ export default async function LocaleLayout({
           and is shared with the 404 page. */}
       <div className="flex-1 flex flex-col pt-16 pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
         <Navbar />
-        <main className="flex-1 flex flex-col">{children}</main>
+        <main className="flex-1 flex flex-col">
+          <BandeauMessages />
+          {children}
+        </main>
         <Footer />
         <BottomNav />
+        <BulleAssistance />
         <ServiceWorker />
       </div>
     </NextIntlClientProvider>

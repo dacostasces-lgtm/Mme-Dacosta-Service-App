@@ -62,5 +62,12 @@ case "$NEXT_PUBLIC_SUPABASE_URL" in
   *) echo "ABANDON : l'URL Supabase n'est pas locale ($NEXT_PUBLIC_SUPABASE_URL)"; exit 1 ;;
 esac
 
+# Les tests de base (supabase/tests, pgTAP) d'abord : ils sont rapides, et un
+# droit mal posé y échoue avec un message précis, là où le parcours e2e ne
+# montrerait qu'un écran vide. Chacun tourne dans une transaction annulée,
+# donc la base reste propre pour la suite.
+echo "→ tests de base de données (pgTAP)"
+supabase test db
+
 echo "→ base locale : $NEXT_PUBLIC_SUPABASE_URL"
 npx playwright test "$@"
