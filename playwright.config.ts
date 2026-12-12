@@ -72,6 +72,13 @@ export default defineConfig({
       NEXT_PUBLIC_MOMO_MTN_NUMBER: "060000000",
       NEXT_PUBLIC_SITE_URL: BASE_URL,
 
+      // Clé publique seule, générée pour les tests : l'écran d'installation
+      // obligatoire ne montre l'étape des notifications que si le push est
+      // configuré. Sans la clé privée, le serveur n'envoie toujours rien
+      // (isPushConfigured exige les deux).
+      NEXT_PUBLIC_VAPID_PUBLIC_KEY:
+        "BF-ltv0vKtTGf8hxvm4r43v2LRBgBHsDQOgFnvPbjCFTb7zAh6tomAZQm4WAs-z02Lqo-AmLim4bNUr6ztKLXrQ",
+
       // Vérification par SMS activée, mais pointée vers le vide : la porte de
       // requireUser se déclenche donc réellement, sans qu'un seul SMS parte.
       // Sans ces variables la porte reste dormante et les tests ne
