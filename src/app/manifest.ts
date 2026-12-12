@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next'
+import { SITE_URL } from '@/lib/site'
  
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -7,6 +8,11 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'La meilleure plateforme africaine de recrutement de personnel de maison',
     start_url: '/',
     display: 'standalone',
+    // Le site se déclare comme sa propre application liée : c'est ce qui
+    // permet à Chrome Android de répondre, depuis un simple onglet, que
+    // l'application est déjà installée (getInstalledRelatedApps), et à
+    // l'écran d'installation obligatoire de ne pas la redemander.
+    related_applications: [{ platform: 'webapp', url: `${SITE_URL}/manifest.webmanifest` }],
     background_color: '#FFFFFF',
     theme_color: '#B83A9C',
     icons: [

@@ -50,8 +50,29 @@ seule, aux comptes inscrits depuis 24 heures à 7 jours et restés bloqués :
 
 L'interrupteur de `/fr/admin/message` coupe la relance immédiatement.
 
-## Notifications sur iPhone
+## Application et notifications obligatoires sur téléphone
 
-Le push web n'existe sur iPhone que pour un site ajouté à l'écran d'accueil.
-Le bloc « Notifications sur ce téléphone » des tableaux de bord l'explique à la
-personne au lieu d'afficher un bouton qui ne ferait rien.
+Tout compte connecté sur un téléphone (Android ou iPhone), ancien comme
+nouveau, voit un écran qui recouvre le site tant que deux étapes ne sont pas
+cochées (`src/components/shared/ApplicationObligatoire.tsx`) :
+
+1. **Installer l'application sur l'écran d'accueil.** Android/Chrome : bouton
+   « Installer l'application » quand Chrome le propose, sinon instructions par
+   le menu ⋮. iPhone : instructions Partager › « Sur l'écran d'accueil ».
+2. **Activer les notifications.**
+
+Les cases se cochent seules, d'après ce que dit le téléphone ; il n'y a pas de
+bouton « c'est fait ». Sur iPhone, Apple n'autorise les notifications que dans
+l'application ouverte depuis son icône : l'étape 2 y reste verrouillée tant
+qu'on est dans Safari, et l'application installée demande souvent de se
+reconnecter (Safari et l'application ne partagent pas la session).
+
+Restent libres : connexion, inscription, vérification du numéro, mot de passe,
+conditions, confidentialité, mentions légales. Toujours possibles depuis
+l'écran : se déconnecter, et demander de l'aide sur WhatsApp
+(`NEXT_PUBLIC_WHATSAPP_NUMBER`).
+
+Une étape que le téléphone ne peut pas faire (vieil iPhone sans
+notifications, push non configuré) compte comme faite. Les ordinateurs ne
+voient pas cet écran ; la carte « Notifications sur cet appareil » du tableau
+de bord y propose les notifications sans les imposer.

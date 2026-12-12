@@ -8,6 +8,7 @@ import { ServiceWorker } from '@/components/shared/ServiceWorker';
 import { Footer } from '@/components/shared/Footer';
 import { BandeauMessages } from '@/components/shared/BandeauMessages';
 import { BulleAssistance } from '@/components/shared/BulleAssistance';
+import { ApplicationObligatoire } from '@/components/shared/ApplicationObligatoire';
 
 /**
  * Chrome du site : navigation, pied de page, traductions.
@@ -47,6 +48,7 @@ export default async function LocaleLayout({
         <Footer />
         <BottomNav />
         <BulleAssistance />
+        <ApplicationObligatoire />
         <ServiceWorker />
       </div>
     </NextIntlClientProvider>
