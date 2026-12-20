@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ForgotPasswordForm } from "@/components/features/auth/ForgotPasswordForm";
 import { AuthShell } from "@/components/shared/AuthShell";
-import illustration from "@/assets/images/metier-linge.jpg";
+import illustration from "@/assets/images/metier-linge.webp";
 
 export const metadata: Metadata = {
   title: "Mot de passe oublié",

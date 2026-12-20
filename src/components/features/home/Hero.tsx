@@ -2,10 +2,10 @@ import Image from "next/image";
 import { BadgeCheck, Smartphone } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { buttonVariants } from "@/components/ui/button";
-import heroPortrait from "@/assets/images/hero-portrait.jpg";
-import temoin1 from "@/assets/images/temoin-1.jpg";
-import temoin2 from "@/assets/images/temoin-2.jpg";
-import temoin3 from "@/assets/images/temoin-3.jpg";
+import heroPortrait from "@/assets/images/hero-portrait.webp";
+import temoin1 from "@/assets/images/temoin-1.webp";
+import temoin2 from "@/assets/images/temoin-2.webp";
+import temoin3 from "@/assets/images/temoin-3.webp";
 
 const FACES = [
   { src: temoin1, alt: "" },

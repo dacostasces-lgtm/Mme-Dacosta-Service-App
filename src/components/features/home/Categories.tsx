@@ -1,12 +1,12 @@
 import Image, { type StaticImageData } from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "@/i18n/routing";
-import nounou from "@/assets/images/metier-nounou.jpg";
-import menage from "@/assets/images/metier-menage.jpg";
-import cuisine from "@/assets/images/metier-cuisine.jpg";
-import chauffeur from "@/assets/images/metier-chauffeur.jpg";
-import linge from "@/assets/images/metier-linge.jpg";
-import gouvernante from "@/assets/images/metier-gouvernante.jpg";
+import nounou from "@/assets/images/metier-nounou.webp";
+import menage from "@/assets/images/metier-menage.webp";
+import cuisine from "@/assets/images/metier-cuisine.webp";
+import chauffeur from "@/assets/images/metier-chauffeur.webp";
+import linge from "@/assets/images/metier-linge.webp";
+import gouvernante from "@/assets/images/metier-gouvernante.webp";
 
 type Category = {
   label: string;

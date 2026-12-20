@@ -6,7 +6,7 @@ import { availabilityLabel } from "@/lib/candidates/availability";
 import { formatHours, formatWorkDays, isWorkDay, sortWorkDays } from "@/lib/jobs/schedule";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 import { isMetier, metierSearchTerm } from "@/lib/jobs/metiers";
-import banniere from "@/assets/images/banniere-candidats.jpg";
+import banniere from "@/assets/images/banniere-candidats.webp";
 
 type Candidate = {
   id: string;
