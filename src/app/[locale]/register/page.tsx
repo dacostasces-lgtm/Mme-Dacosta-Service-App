@@ -4,7 +4,7 @@ import { AuthShell } from "@/components/shared/AuthShell";
 import { redirect } from "@/i18n/routing";
 import { getCurrentUser, dashboardPathFor } from "@/lib/auth/dal";
 import { getLocations } from "@/lib/geo/locations";
-import illustration from "@/assets/images/metier-nounou.jpg";
+import illustration from "@/assets/images/metier-nounou.webp";
 
 export default async function RegisterPage() {
   const [user, locale, cities] = await Promise.all([

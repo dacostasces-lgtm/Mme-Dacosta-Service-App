@@ -92,11 +92,20 @@ const ANCIENNES_URLS_WIX = [
 ] as const;
 
 const nextConfig: NextConfig = {
-  // Aucune image distante par l'optimiseur : toutes les <Image> viennent de
-  // src/assets, et les photos de profil s'affichent en <img> simple. Ouvrir
-  // le bucket public des avatars à l'optimiseur exposait celui-ci à des
-  // fichiers envoyés par n'importe quel utilisateur (audit du 12 octobre 2026).
+  // Optimiseur d'images coupé. Le plan gratuit de Vercel n'accorde que 5 000
+  // transformations par mois, et chaque photo d'illustration y était déclinée
+  // en une quinzaine de largeurs, recalculées à chaque déploiement, préversions
+  // comprises : le quota a été épuisé en décembre 2026, après quoi Vercel
+  // renvoie des erreurs à la place des images. Les photos de src/assets sont
+  // donc livrées déjà compressées (WebP, à leur plus grande taille affichée)
+  // et servies telles quelles, comme fichiers statiques mis en cache.
+  //
+  // Aucune image distante non plus : les photos de profil s'affichent en <img>
+  // simple. Ouvrir le bucket public des avatars à l'optimiseur exposait
+  // celui-ci à des fichiers envoyés par n'importe quel utilisateur (audit du
+  // 12 octobre 2026).
   images: {
+    unoptimized: true,
     remotePatterns: [],
   },
   async headers() {

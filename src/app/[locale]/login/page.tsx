@@ -4,7 +4,7 @@ import { messageConnexion } from "@/lib/auth/messages-connexion";
 import { AuthShell } from "@/components/shared/AuthShell";
 import { redirect } from "@/i18n/routing";
 import { getCurrentUser, dashboardPathFor } from "@/lib/auth/dal";
-import illustration from "@/assets/images/metier-gouvernante.jpg";
+import illustration from "@/assets/images/metier-gouvernante.webp";
 
 export default async function LoginPage({
   searchParams,

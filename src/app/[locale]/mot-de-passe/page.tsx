@@ -4,7 +4,7 @@ import { ResetPasswordForm } from "@/components/features/auth/ResetPasswordForm"
 import { AuthShell } from "@/components/shared/AuthShell";
 import { redirect } from "@/i18n/routing";
 import { getCurrentUser, dashboardPathFor } from "@/lib/auth/dal";
-import illustration from "@/assets/images/metier-linge.jpg";
+import illustration from "@/assets/images/metier-linge.webp";
 
 export const metadata: Metadata = {
   title: "Nouveau mot de passe",

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ShieldCheck, MapPin, HandCoins, Phone } from "lucide-react";
-import famille from "@/assets/images/famille-canape.jpg";
+import famille from "@/assets/images/famille-canape.webp";
 
 const POINTS = [
   {

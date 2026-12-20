@@ -14,7 +14,7 @@ import { formatSalary, formatShortDate } from "@/lib/jobs/format";
 import { formatHours, formatWorkDays, isWorkDay, sortWorkDays } from "@/lib/jobs/schedule";
 import { getCurrentUser } from "@/lib/auth/dal";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
-import famille from "@/assets/images/famille-cuisine.jpg";
+import famille from "@/assets/images/famille-cuisine.webp";
 
 type Job = {
   id: string;

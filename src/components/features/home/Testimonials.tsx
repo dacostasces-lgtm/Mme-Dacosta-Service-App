@@ -1,8 +1,8 @@
 import Image, { type StaticImageData } from "next/image";
 import { Quote, Star } from "lucide-react";
-import temoin1 from "@/assets/images/temoin-1.jpg";
-import temoin2 from "@/assets/images/temoin-2.jpg";
-import temoin3 from "@/assets/images/temoin-3.jpg";
+import temoin1 from "@/assets/images/temoin-1.webp";
+import temoin2 from "@/assets/images/temoin-2.webp";
+import temoin3 from "@/assets/images/temoin-3.webp";
 
 type Testimonial = {
   quote: string;

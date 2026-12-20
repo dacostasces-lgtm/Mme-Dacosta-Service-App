@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import { buttonVariants } from "@/components/ui/button";
-import famille from "@/assets/images/famille-cuisine.jpg";
+import famille from "@/assets/images/famille-cuisine.webp";
 
 export function CtaBanner() {
   return (
