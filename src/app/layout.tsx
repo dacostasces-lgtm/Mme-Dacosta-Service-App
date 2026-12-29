@@ -57,6 +57,21 @@ export const metadata: Metadata = {
   },
   description: DESCRIPTION,
   applicationName: "Madame Dacosta Services",
+  // L'iPhone lit ces balises-là avant le manifeste (et les anciens iOS ne
+  // lisent qu'elles) pour le nom sous l'icône et pour ouvrir le site en
+  // application plutôt qu'en onglet. L'icône
+  // elle-même vient de app/apple-icon.png : sans elle, Safari pose une capture
+  // d'écran de la page sur l'écran d'accueil.
+  appleWebApp: {
+    capable: true,
+    title: "Mme Dacosta",
+    statusBarStyle: "default",
+  },
+  other: {
+    // Next n'écrit plus que la balise standard (mobile-web-app-capable) ; les
+    // iPhone d'avant iOS 16.4 n'en connaissent que l'ancien nom.
+    "apple-mobile-web-app-capable": "yes",
+  },
   keywords: [
     "personnel de maison",
     "nounou",

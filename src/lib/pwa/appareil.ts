@@ -39,12 +39,33 @@ export function estOuverteCommeApplication() {
  * site : il faut d'abord l'ouvrir dans Chrome ou Safari.
  */
 export function estNavigateurIntegre() {
-  return /FBAN|FBAV|FB_IAB|Instagram|Line\/|Snapchat|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent);
+  const ua = navigator.userAgent;
+  if (/FBAN|FBAV|FB_IAB|Instagram|Line\/|Snapchat|TikTok|musical_ly|WhatsApp|; wv\)/i.test(ua)) return true;
+  // Sur iPhone, une application qui affiche un lien dans sa propre vue web
+  // (WhatsApp, Messenger, Gmail…) donne l'agent de Safari amputé de son
+  // « Safari/ » final. Safari, Chrome, Firefox et Edge le portent tous. Une
+  // application de l'écran d'accueil peut aussi le perdre : elle est déjà
+  // installée, elle ne compte pas.
+  return estIos() && !/Safari\//.test(ua) && !estOuverteCommeApplication();
 }
 
 /** Sur iPhone, seul Safari affiche à coup sûr « Sur l'écran d'accueil ». */
 export function estSafariIos() {
   return estIos() && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(navigator.userAgent);
+}
+
+/**
+ * La version de Safari (« Version/26.1 » → 26), ou null.
+ *
+ * Pas celle d'iOS : depuis iOS 26, l'agent fige « iPhone OS 18_6 » quelle que
+ * soit la version réelle, seule celle de Safari suit. Elle compte parce que
+ * Safari 26 a rangé le bouton Partager dans le menu « ⋯ » de la barre
+ * d'adresse : dire « en bas de l'écran » y envoie chercher un bouton absent.
+ */
+export function versionSafariIos(): number | null {
+  if (!estSafariIos()) return null;
+  const version = /Version\/(\d+)/.exec(navigator.userAgent);
+  return version ? Number(version[1]) : null;
 }
 
 /** Posé quand Chrome confirme l'installation (`appinstalled`). */
