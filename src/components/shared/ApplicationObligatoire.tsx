@@ -25,6 +25,7 @@ import {
   estSafariIos,
   estTelephone,
   memoriserInstallation,
+  versionSafariIos,
 } from "@/lib/pwa/appareil";
 import {
   activerNotifications,
@@ -43,6 +44,8 @@ type Bilan = {
   android: boolean;
   integre: boolean;
   safari: boolean;
+  /** Safari 26 et après : Partager est dans le menu « ⋯ ». */
+  versionSafari: number | null;
   /** Ouverte depuis l'icône : la seule preuve d'installation sur iPhone. */
   ouverte: boolean;
   installee: boolean;
@@ -70,6 +73,7 @@ async function faireLeBilan(): Promise<Bilan> {
     android: estAndroid(),
     integre: estNavigateurIntegre(),
     safari: estSafariIos(),
+    versionSafari: versionSafariIos(),
     ouverte: estOuverteCommeApplication(),
     installee,
     notifications,
@@ -258,24 +262,41 @@ export function ApplicationObligatoire() {
             ) : bilan.ios ? (
               <>
                 <ol className="list-decimal space-y-2 pl-5">
-                  <li>
-                    Touchez le bouton Partager{" "}
-                    <Share aria-label="(carré avec une flèche vers le haut)" className="inline h-4 w-4 align-text-bottom" />{" "}
-                    {bilan.safari ? "en bas de l'écran" : "dans la barre d'adresse"}.
-                  </li>
+                  {bilan.safari && (bilan.versionSafari ?? 0) >= 26 ? (
+                    <li>
+                      Touchez <strong>⋯</strong> à droite de la barre d&apos;adresse, puis «&nbsp;Partager&nbsp;»{" "}
+                      <Share aria-label="(carré avec une flèche vers le haut)" className="inline h-4 w-4 align-text-bottom" />.
+                    </li>
+                  ) : (
+                    <li>
+                      Touchez le bouton Partager{" "}
+                      <Share aria-label="(carré avec une flèche vers le haut)" className="inline h-4 w-4 align-text-bottom" />{" "}
+                      {bilan.safari ? "en bas de l'écran" : "dans la barre d'adresse"}.
+                    </li>
+                  )}
                   <li>
                     Faites défiler, puis touchez «&nbsp;Sur l&apos;écran d&apos;accueil&nbsp;»{" "}
-                    <SquarePlus aria-hidden className="inline h-4 w-4 align-text-bottom" />.
+                    <SquarePlus aria-hidden className="inline h-4 w-4 align-text-bottom" />. Absent de la
+                    liste&nbsp;? Touchez «&nbsp;Plus&nbsp;» ou «&nbsp;Modifier les actions&nbsp;», tout en bas.
                   </li>
-                  <li>Touchez «&nbsp;Ajouter&nbsp;» en haut à droite.</li>
                   <li>
-                    Ouvrez l&apos;application depuis la nouvelle icône <strong>Mme Dacosta</strong>, et
-                    reconnectez-vous si elle le demande.
+                    Laissez «&nbsp;Ouvrir comme app web&nbsp;» activé s&apos;il apparaît, puis touchez
+                    «&nbsp;Ajouter&nbsp;».
+                  </li>
+                  <li>
+                    Fermez Safari et ouvrez l&apos;application depuis la nouvelle icône{" "}
+                    <strong>Mme Dacosta</strong>, puis reconnectez-vous. Cet écran ne se valide que dans
+                    l&apos;application, jamais dans {bilan.safari ? "Safari" : "le navigateur"}.
                   </li>
                 </ol>
-                {!bilan.safari && (
-                  <p className="mt-2">Si l&apos;option n&apos;apparaît pas, ouvrez ce site dans Safari.</p>
-                )}
+                <p className="mt-3">
+                  Pas de «&nbsp;Sur l&apos;écran d&apos;accueil&nbsp;»&nbsp;? Le lien s&apos;est sans doute ouvert dans
+                  une autre application (WhatsApp, Gmail, Messenger…)&nbsp;: touchez «&nbsp;Ouvrir dans
+                  Safari&nbsp;» ou la boussole, ou copiez le lien et collez-le dans Safari.
+                </p>
+                <Button onClick={copierLien} variant="outline" className="mt-3 h-10 rounded-full px-4">
+                  {copie ? "Lien copié" : "Copier le lien"}
+                </Button>
               </>
             ) : demande ? (
               <Button onClick={installer} className="h-11 rounded-full px-5 gap-2">

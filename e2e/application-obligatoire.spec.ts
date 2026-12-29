@@ -93,6 +93,9 @@ test("iPhone dans Safari : l'installation d'abord, les notifications attendent l
   const installer = ecran.getByRole("listitem", { name: /^Étape 1/ });
   await expect(installer).toContainText("À faire");
   await expect(installer).toContainText("Sur l'écran d'accueil");
+  // Safari 26 (l'iPhone imité ici) range Partager dans le menu « ⋯ ».
+  await expect(installer).toContainText("à droite de la barre d'adresse, puis « Partager »");
+  await expect(installer).toContainText("Ouvrir comme app web");
 
   // Safari cache le push hors de l'application : l'étape n'est pas cochée
   // pour autant, elle attend.
@@ -112,6 +115,41 @@ test("iPhone dans Safari : l'installation d'abord, les notifications attendent l
   await expect(ecran).toHaveCount(0, { timeout: 30_000 });
 
   await context.close();
+});
+
+test("iPhone, lien ouvert dans une autre application : envoyer vers Safari", async ({ browser }) => {
+  const email = await compteCandidat();
+  // La vue web d'une application (WhatsApp, Messenger…) donne l'agent de
+  // Safari sans « Version/ » ni « Safari/ » : elle ne sait pas installer.
+  const { context, page } = await telephone(browser, {
+    ...IPHONE,
+    userAgent: IPHONE.userAgent.replace(/ Version\/\S+/, "").replace(/ Safari\/\S+/, ""),
+  });
+
+  await seConnecter(page, email);
+  const ecran = page.getByRole("dialog", ECRAN);
+  await expect(ecran).toBeVisible({ timeout: 30_000 });
+  const installer = ecran.getByRole("listitem", { name: /^Étape 1/ });
+  await expect(installer).toContainText("à l'intérieur d'une autre application");
+  await expect(installer).toContainText("Ouvrir dans Safari");
+  await expect(installer.getByRole("button", { name: "Copier le lien" })).toBeVisible();
+
+  await context.close();
+});
+
+test("iPhone : l'icône et les balises de l'écran d'accueil sont servies", async ({ page, request }) => {
+  await page.goto("/fr");
+  const icone = page.locator('link[rel="apple-touch-icon"]');
+  await expect(icone).toHaveCount(1);
+  await expect(page.locator('meta[name="apple-mobile-web-app-capable"]')).toHaveAttribute("content", "yes");
+  await expect(page.locator('meta[name="apple-mobile-web-app-title"]')).toHaveAttribute("content", "Mme Dacosta");
+
+  const reponse = await request.get((await icone.getAttribute("href"))!);
+  expect(reponse.status()).toBe(200);
+  expect(reponse.headers()["content-type"]).toContain("image/png");
+
+  const manifeste = await (await request.get("/manifest.webmanifest")).json();
+  expect(manifeste).toMatchObject({ id: "/", start_url: "/", scope: "/", display: "standalone" });
 });
 
 test("iPhone ouvert depuis l'icône : l'étape 1 est cochée, reste à autoriser les notifications", async ({

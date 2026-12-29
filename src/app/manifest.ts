@@ -6,7 +6,12 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Madame Dacosta Services',
     short_name: 'Mme Dacosta',
     description: 'La meilleure plateforme africaine de recrutement de personnel de maison',
+    // id et scope fixés : sans eux, l'identité de l'application dépend de
+    // start_url, et la changer un jour ferait d'elle une autre application.
+    id: '/',
     start_url: '/',
+    scope: '/',
+    lang: 'fr',
     display: 'standalone',
     // Le site se déclare comme sa propre application liée : c'est ce qui
     // permet à Chrome Android de répondre, depuis un simple onglet, que
