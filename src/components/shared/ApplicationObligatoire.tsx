@@ -266,12 +266,14 @@ export function ApplicationObligatoire() {
                     <li>
                       Touchez <strong>⋯</strong> à droite de la barre d&apos;adresse, puis «&nbsp;Partager&nbsp;»{" "}
                       <Share aria-label="(carré avec une flèche vers le haut)" className="inline h-4 w-4 align-text-bottom" />.
+                      Pas de <strong>⋯</strong>&nbsp;? Le bouton Partager est alors en bas de l&apos;écran.
                     </li>
                   ) : (
                     <li>
                       Touchez le bouton Partager{" "}
                       <Share aria-label="(carré avec une flèche vers le haut)" className="inline h-4 w-4 align-text-bottom" />{" "}
-                      {bilan.safari ? "en bas de l'écran" : "dans la barre d'adresse"}.
+                      {bilan.safari ? "en bas de l'écran" : "dans la barre d'adresse"}. Introuvable&nbsp;?
+                      Touchez <strong>⋯</strong> à côté de la barre d&apos;adresse, puis «&nbsp;Partager&nbsp;».
                     </li>
                   )}
                   <li>
